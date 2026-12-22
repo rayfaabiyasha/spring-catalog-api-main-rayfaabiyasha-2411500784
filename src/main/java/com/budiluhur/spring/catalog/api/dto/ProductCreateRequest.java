@@ -1,0 +1,56 @@
+package com.budiluhur.spring.catalog.api.dto;
+
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
+
+public class ProductCreateRequest {
+
+    @NotBlank(message = "ID produk wajib diisi")
+    private String id;
+
+    @NotBlank(message = "Nama produk tidak boleh kosong")
+    @Size(min = 3, max = 100, message = "Nama produk harus antara 3 sampai 100 karakter")
+    private String name;
+
+    @NotNull(message = "Harga produk wajib diisi")
+    @Min(value = 1000, message = "Harga minimal Rp 1.000")
+    private Double price;
+
+    // Constructor kosong (wajib ada untuk parsing JSON dari Postman)
+    public ProductCreateRequest() {
+    }
+
+    // Constructor dengan parameter
+    public ProductCreateRequest(String id, String name, Double price) {
+        this.id = id;
+        this.name = name;
+        this.price = price;
+    }
+
+    // Getters & Setters
+    public String getId() {
+        return id;
+    }
+
+    public void setId(String id) {
+        this.id = id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public Double getPrice() {
+        return price;
+    }
+
+    public void setPrice(Double price) {
+        this.price = price;
+    }
+}
